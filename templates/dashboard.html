@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | Nexora</title>
+    <style>
+        body {
+            margin: 0; background: #0f172a; color: white;
+            font-family: Arial, sans-serif;
+        }
+        header {
+            display: flex; justify-content: space-between;
+            align-items: center; padding: 20px 7%;
+            background: #1e293b; gap: 16px; flex-wrap: wrap;
+        }
+        h1 { color: #60a5fa; margin: 0; }
+        a { color: #93c5fd; text-decoration: none; }
+        main { max-width: 950px; margin: 50px auto; padding: 20px; }
+        .panel {
+            background: #1e293b; padding: 28px;
+            border-radius: 14px; border: 1px solid #334155;
+        }
+        .features {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 18px; margin-top: 24px;
+        }
+        .feature { background: #1e293b; padding: 22px; border-radius: 12px; }
+        .feature p { color: #cbd5e1; line-height: 1.5; }
+        
+/* Smooth hover effects */
+a, .feature, .panel, button {
+    transition: all 0.3s ease;
+}
+
+.feature:hover {
+    transform: translateY(-6px);
+    border: 1px solid #60a5fa;
+    box-shadow: 0 10px 25px #2563eb25;
+}
+
+a:hover {
+    color: #60a5fa;
+    text-shadow: 0 0 8px #60a5fa55;
+}
+
+/* Page entrance animation */
+main {
+    animation: fadeIn 0.7s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Theme toggle button */
+#theme-toggle {
+    padding: 10px 14px;
+    border: 1px solid #475569;
+    border-radius: 8px;
+    background: #0f172a;
+    color: white;
+    cursor: pointer;
+}
+
+/* Light mode */
+body.light-mode {
+    background: #f1f5f9;
+    color: #0f172a;
+}
+
+body.light-mode header,
+body.light-mode .panel,
+body.light-mode .feature {
+    background: #ffffff;
+    border-color: #cbd5e1;
+}
+
+body.light-mode .feature p {
+    color: #475569;
+}
+
+body.light-mode #theme-toggle {
+    background: #e2e8f0;
+    color: #0f172a;
+    border-color: #cbd5e1;
+}
+
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+}
+
+.logout-link {
+    padding: 10px 14px;
+    border-radius: 8px;
+}
+
+#theme-toggle {
+    position: static;
+}
+
+    </style>
+</head>
+<body>
+    
+<header>
+    <h1>NEXORA</h1>
+
+    <div class="header-actions">
+        <button id="theme-toggle" class="theme-toggle" type="button">
+            🌙 Dark Mode
+        </button>
+
+        <a class="logout-link" href="{{ url_for('logout') }}">Log out</a>
+    </div>
+</header>
+
+
+    <main>
+        <section class="panel">
+            <h2>Welcome, {{ name }}!</h2>
+            <p>Your interview preparation journey starts here.</p>
+        </section>
+
+        <section class="features">
+            
+<article class="feature">
+    <h3>Interview Questions</h3>
+    <p>Practice HR and technical questions.</p>
+    <a href="{{ url_for('question_bank') }}">Explore Questions</a>
+</article>
+
+            
+<article class="feature">
+    <h3>Aptitude Practice</h3>
+    <p>Improve your reasoning and problem-solving skills.</p>
+    <a href="{{ url_for('aptitude_practice') }}">Start Aptitude Practice</a>
+</article>
+
+            <article class="feature">
+                <h3>Mock Interviews</h3>
+                <p>Prepare for real interview sessions.</p>
+                 <a href="{{ url_for('mock_interview') }}">
+        Start Mock Interview
+    </a>
+            </article>
+                
+<article class="feature">
+    <h3>Admin Panel</h3>
+    <p>Add, edit and delete interview questions.</p>
+    <a href="{{ url_for('admin_questions') }}">Manage Questions</a>
+</article>
+
+            <article class="feature">
+                <h3>Performance</h3>
+                <p>Your scores and interview history will appear here as we build those features.</p>
+            </article>
+        </section>
+    </main>
+    
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,255 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mock Interview | Nexora</title>
+    
+<style>
+
+.answer-inline {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 14px;
+    flex-wrap: wrap;
+}
+
+.answer-inline label {
+    color: #e2e8f0;
+    font-size: 14px;
+}
+
+.answer-inline input {
+    flex: 1;
+    min-width: 200px;
+    padding: 10px;
+    background: transparent;
+    color: white;
+    border: none;
+    border-bottom: 1px solid #64748b;
+    font-size: 14px;
+    outline: none;
+}
+
+.answer-inline input:focus {
+    border-bottom: 2px solid #3b82f6;
+}
+
+.answer-inline input::placeholder {
+    color: #94a3b8;
+}
+</style>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: #f8fafc;
+        }
+
+        header {
+            padding: 22px 8%;
+            background: #1e293b;
+            border-bottom: 1px solid #334155;
+        }
+
+        header h1 {
+            margin: 0;
+            color: #60a5fa;
+        }
+
+        header p {
+            color: #cbd5e1;
+            margin-bottom: 0;
+        }
+
+        main {
+            max-width: 950px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .intro {
+            margin-bottom: 28px;
+        }
+
+        .intro h2 {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .intro p {
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+
+        .summary {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            margin-bottom: 25px;
+        }
+
+        .summary div {
+            background: #1e293b;
+            border: 1px solid #334155;
+            padding: 16px 20px;
+            border-radius: 12px;
+        }
+
+        .question {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 22px;
+            margin-bottom: 16px;
+        }
+
+        .tag {
+            color: #93c5fd;
+            font-size: 13px;
+            margin-bottom: 12px;
+        }
+
+        .question h3 {
+            line-height: 1.6;
+            margin: 0;
+        }
+
+        .empty {
+            background: #1e293b;
+            border-radius: 12px;
+            padding: 25px;
+            color: #cbd5e1;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 18px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+        }
+
+        
+.submit-btn {
+    display: block;
+    width: 100%;
+    max-width: 260px;
+    margin: 30px auto 10px;
+    padding: 14px 24px;
+    background: linear-gradient(135deg, #2563eb, #4f46e5);
+    color: #ffffff;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(59, 130, 246, 0.3);
+}
+
+.submit-btn:active {
+    transform: scale(0.98);
+}
+
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>NEXORA</h1>
+        <p>Your journey to interview success starts here.</p>
+    </header>
+
+    <main>
+        <section class="intro">
+            <h2>Mock Interview</h2>
+            <p>
+                Practice interview questions and prepare
+                yourself for your next opportunity.
+            </p>
+        </section>
+
+        <section class="summary">
+            <div>
+                <strong>{{ questions|length }}</strong>
+                <p>Practice Questions</p>
+            </div>
+            <div>
+                <strong>HR + Technical</strong>
+                <p>Interview Preparation</p>
+            </div>
+        </section>
+
+        <section>
+            {% if questions %}
+      <form method="POST" action="{{ url_for('mock_interview') }}">
+                {% for question in questions %}
+                    <article class="question">
+                        <div class="tag">
+                            {{ question.question_type }}
+                            &bull;
+                            {{ question.difficulty }}
+                            &bull;
+                            {{ question.topic }}
+                        </div>
+
+                        <h3>
+                            {{ loop.index }}.
+                            {{ question.question_text }}
+                        </h3>
+                        
+
+<div class="answer-inline">
+    <label for="answer_{{ question.id }}">Your Answer:</label>
+    <input
+        type="text"
+        id="answer_{{ question.id }}"
+        name="answer_{{ question.id }}"
+        placeholder="Type your answer here..."
+    >
+</div>
+
+
+<input type="hidden" name="question_ids" value="{{ question.id }}">
+
+                    </article>
+                {% endfor %}
+                <button type="submit" class="submit-btn">
+    Submit Answers
+</button>
+</form>
+            {% else %}
+                <div class="empty">
+                    <h3>No questions available yet.</h3>
+                    <p>
+                        Please add questions to the Nexora
+                        Question Bank before starting practice.
+                    </p>
+                </div>
+            {% endif %}
+        </section>
+
+        <a class="back"
+           href="{{ url_for('dashboard') }}">
+            Back to Dashboard
+        </a>
+    </main>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aptitude Practice | Nexora</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 30px 16px;
+            font-family: Arial, sans-serif;
+            background: #101827;
+            color: #f8fafc;
+        }
+        .container { max-width: 850px; margin: auto; }
+        .header { text-align: center; margin-bottom: 28px; }
+        .header h1 { color: #7dd3fc; margin-bottom: 8px; }
+        .question-card {
+            background: #1e293b;
+            padding: 22px;
+            margin-bottom: 18px;
+            border: 1px solid #334155;
+            border-radius: 14px;
+        }
+        .topic { color: #7dd3fc; font-size: 13px; }
+        .option {
+            display: block;
+            padding: 12px;
+            margin-top: 10px;
+            border: 1px solid #475569;
+            border-radius: 9px;
+            cursor: pointer;
+        }
+        .option:hover { background: #334155; }
+        .option input { margin-right: 10px; }
+        button {
+            width: 100%;
+            padding: 15px;
+            border: 0;
+            border-radius: 10px;
+            background: #0284c7;
+            color: white;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        button:hover { background: #0369a1; }
+        .back { display: inline-block; margin-bottom: 20px; color: #7dd3fc; }
+        .empty { text-align: center; padding: 30px; }
+
+        
+.theme-toggle {
+    position: fixed;
+    top: 18px;
+    right: 20px;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #1e293b;
+    color: #f8fafc;
+    border: 1px solid #475569;
+    border-radius: 30px;
+    padding: 8px 12px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.theme-toggle .switch {
+    width: 38px;
+    height: 21px;
+    border-radius: 20px;
+    background: #64748b;
+    position: relative;
+}
+
+.theme-toggle .switch::after {
+    content: "";
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: white;
+    top: 3px;
+    left: 3px;
+    transition: transform 0.2s;
+}
+
+body.light-mode {
+    background: #f1f5f9;
+    color: #0f172a;
+}
+
+body.light-mode .question-card {
+    background: #ffffff;
+    border-color: #cbd5e1;
+}
+
+body.light-mode .option {
+    border-color: #cbd5e1;
+}
+
+body.light-mode .option:hover {
+    background: #e2e8f0;
+}
+
+body.light-mode .theme-toggle {
+    background: #ffffff;
+    color: #0f172a;
+    border-color: #cbd5e1;
+}
+
+body.light-mode .theme-toggle .switch {
+    background: #0284c7;
+}
+
+body.light-mode .theme-toggle .switch::after {
+    transform: translateX(17px);
+}
+
+@media (max-width: 480px) {
+    .theme-toggle {
+        top: 10px;
+        right: 10px;
+    }
+
+    .container {
+        padding-top: 45px;
+    }
+}
+
+<style>
+    /* Tumhara existing CSS yahan hai */
+
+    /* Naya CSS yahan paste karo */
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 16px;
+        margin-bottom: 24px;
+    }
+
+    .theme-toggle {
+        padding: 10px 14px;
+        border: 1px solid #475569;
+        border-radius: 8px;
+        background: #0f172a;
+        color: white;
+        cursor: pointer;
+        font-weight: 600;
+    }
+
+    body.light-mode .theme-toggle {
+        background: #e2e8f0;
+        color: #0f172a;
+        border-color: #cbd5e1;
+    }
+</style>
+    </style>
+</head>
+<body>
+    <header class="page-header">
+    <h1>NEXORA</h1>
+</header>
+<button type="button" class="theme-toggle" id="themeToggle"
+        aria-label="Toggle light and dark mode">
+    <span id="themeLabel">Dark Mode</span>
+    <span class="switch"></span>
+</button>
+
+<div class="container">
+    <a class="back" href="{{ url_for('dashboard') }}">← Back to Dashboard</a>
+
+    <div class="header">
+        <h1>🧠 Aptitude Practice</h1>
+        <p>Practice questions, choose your answers and test your skills.</p>
+        <p>Total Questions: {{ questions|length }}</p>
+    </div>
+
+    {% if questions %}
+    <form method="POST">
+        {% for q in questions %}
+        <div class="question-card">
+            <span class="topic">{{ q.topic }} · {{ q.difficulty }}</span>
+            <h3>{{ loop.index }}. {{ q.question_text }}</h3>
+
+            {% for key, option in [
+                ('A', q.option_a),
+                ('B', q.option_b),
+                ('C', q.option_c),
+                ('D', q.option_d)
+            ] %}
+            <label class="option">
+                <input type="radio"
+                       name="question_{{ q.id }}"
+                       value="{{ key }}">
+                {{ key }}. {{ option }}
+            </label>
+            {% endfor %}
+        </div>
+        {% endfor %}
+
+        <button type="submit">Submit Answers</button>
+    </form>
+    {% else %}
+    <div class="question-card empty">
+        No aptitude questions available yet.
+    </div>
+    {% endif %}
+</div>
+
+<script>
+    const themeToggle = document.getElementById("themeToggle");
+    const themeLabel = document.getElementById("themeLabel");
+
+    function applyTheme(isLight) {
+        document.body.classList.toggle("light-mode", isLight);
+        themeLabel.textContent = isLight ? "Light Mode" : "Dark Mode";
+    }
+
+    applyTheme(localStorage.getItem("nexora-theme") === "light");
+
+    themeToggle.addEventListener("click", function () {
+        const isLight = !document.body.classList.contains("light-mode");
+        localStorage.setItem("nexora-theme", isLight ? "light" : "dark");
+        applyTheme(isLight);
+    });
+</script>
+
+</body>
+</html>

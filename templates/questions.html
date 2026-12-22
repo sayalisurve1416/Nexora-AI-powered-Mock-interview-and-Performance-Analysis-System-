@@ -1,0 +1,310 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexora | Question Bank</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: #f8fafc;
+            min-height: 100vh;
+        }
+
+        header {
+            background: #1e293b;
+            padding: 20px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        header h1 {
+            color: #60a5fa;
+            font-size: 28px;
+        }
+
+        header a {
+            color: #93c5fd;
+            text-decoration: none;
+            margin-left: 15px;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: 35px auto;
+            padding: 0 20px;
+        }
+
+        .intro {
+            margin-bottom: 25px;
+        }
+
+        .intro h2 {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .intro p {
+            color: #cbd5e1;
+            line-height: 1.6;
+        }
+
+        .filters {
+            display: flex;
+            gap: 12px;
+            margin: 22px 0;
+            flex-wrap: wrap;
+        }
+
+        .filters input,
+        .filters select {
+            padding: 12px;
+            border: 1px solid #475569;
+            border-radius: 8px;
+            background: #1e293b;
+            color: white;
+            flex: 1;
+            min-width: 160px;
+        }
+
+        .question-card {
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            padding: 22px;
+            margin-bottom: 18px;
+        }
+
+        .question-card h3 {
+            color: #93c5fd;
+            margin-bottom: 15px;
+            line-height: 1.5;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+
+        .tag {
+            background: #334155;
+            color: #bfdbfe;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+
+        details {
+            border-top: 1px solid #475569;
+            padding-top: 14px;
+            margin-top: 12px;
+        }
+
+        summary {
+            color: #60a5fa;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        details p {
+            color: #e2e8f0;
+            margin-top: 12px;
+            line-height: 1.7;
+            white-space: pre-wrap;
+        }
+
+        .empty {
+            padding: 30px;
+            text-align: center;
+            color: #cbd5e1;
+            background: #1e293b;
+            border-radius: 10px;
+        }
+
+        .back-link {
+            display: inline-block;
+            margin-top: 15px;
+            color: #93c5fd;
+            text-decoration: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: #94a3b8;
+        }
+
+        @media (max-width: 600px) {
+            .intro h2 {
+                font-size: 24px;
+            }
+
+            header h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>NEXORA</h1>
+
+    
+</header>
+
+<main>
+    <section class="intro">
+        <h2>Interview Question Bank</h2>
+        <p>
+            Prepare smarter with pre-added interview questions.
+            Practice technical, HR, aptitude and general topics.
+        </p>
+        <p>Total Questions: {{ questions|length }}</p>
+    </section>
+
+    <div class="filters">
+        <input
+            type="text"
+            id="searchBox"
+            placeholder="Search questions, topics or companies..."
+            oninput="filterQuestions()"
+        >
+
+        <select id="topicFilter" onchange="filterQuestions()">
+            <option value="">All Topics</option>
+            {% for topic in topics %}
+            <option value="{{ topic }}">{{ topic }}</option>
+            {% endfor %}
+        </select>
+
+        <select id="companyFilter" onchange="filterQuestions()">
+            <option value="">All Companies</option>
+            {% for company in companies %}
+            <option value="{{ company }}">{{ company }}</option>
+            {% endfor %}
+        </select>
+
+        <select id="difficultyFilter" onchange="filterQuestions()">
+            <option value="">All Difficulties</option>
+            <option value="Easy">Easy</option>
+            <option value="Medium">Medium</option>
+            <option value="Hard">Hard</option>
+        </select>
+    </div>
+
+    <section id="questionList">
+
+        {% for question in questions %}
+        <article
+            class="question-card"
+            data-topic="{{ question.topic|lower }}"
+            data-company="{{ question.company|lower }}"
+            data-difficulty="{{ question.difficulty|lower }}"
+        >
+            <div class="tags">
+                <span class="tag">{{ question.topic }}</span>
+                <span class="tag">{{ question.company }}</span>
+                <span class="tag">{{ question.difficulty }}</span>
+                <span class="tag">{{ question.question_type }}</span>
+            </div>
+
+            <h3>
+                Q{{ loop.index }}. {{ question.question_text }}
+            </h3>
+
+            <details>
+                <summary>Show Answer</summary>
+                <p>{{ question.answer }}</p>
+
+                {% if question.explanation %}
+                <p><strong>Explanation:</strong>
+{{ question.explanation }}</p>
+                {% endif %}
+            </details>
+        </article>
+        {% else %}
+        <div class="empty" id="noQuestions">
+            <h3>No questions available yet.</h3>
+            <p>Please check again after questions are added by the admin.</p>
+        </div>
+        {% endfor %}
+
+    </section>
+
+    <p class="empty" id="noResults" style="display:none;">
+        No matching questions found. Try another search.
+    </p>
+
+    <a class="back-link" href="{{ url_for('dashboard') }}">
+        ← Back to Dashboard
+    </a>
+</main>
+
+<footer>
+    © 2026 Nexora — Prepare Smarter. Interview Better.
+</footer>
+
+<script>
+    function filterQuestions() {
+        const search = document.getElementById("searchBox")
+            .value.toLowerCase().trim();
+
+        const topic = document.getElementById("topicFilter")
+            .value.toLowerCase();
+
+        const company = document.getElementById("companyFilter")
+            .value.toLowerCase();
+
+        const difficulty = document.getElementById("difficultyFilter")
+            .value.toLowerCase();
+
+        const cards = document.querySelectorAll(".question-card");
+        let visibleCount = 0;
+
+        cards.forEach(function(card) {
+            const text = card.innerText.toLowerCase();
+
+            const matchesSearch = text.includes(search);
+            const matchesTopic =
+                !topic || card.dataset.topic === topic;
+            const matchesCompany =
+                !company || card.dataset.company === company;
+            const matchesDifficulty =
+                !difficulty || card.dataset.difficulty === difficulty;
+
+            const show = matchesSearch &&
+                matchesTopic &&
+                matchesCompany &&
+                matchesDifficulty;
+
+            card.style.display = show ? "block" : "none";
+
+            if (show) {
+                visibleCount++;
+            }
+        });
+
+        document.getElementById("noResults").style.display =
+            visibleCount === 0 ? "block" : "none";
+    }
+</script>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

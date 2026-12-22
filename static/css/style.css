@@ -1,0 +1,397 @@
+
+/* NEXORA - SHARED LIGHT MODE */
+body.light-mode {
+    background: #f1f5f9 !important;
+    color: #0f172a !important;
+}
+
+body.light-mode header,
+body.light-mode .card,
+body.light-mode .panel,
+body.light-mode .feature,
+body.light-mode .question-card,
+body.light-mode .question,
+body.light-mode .stat,
+body.light-mode .summary div,
+body.light-mode .result-header,
+body.light-mode .empty {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border-color: #cbd5e1 !important;
+}
+
+body.light-mode p,
+body.light-mode label,
+body.light-mode .muted,
+body.light-mode .intro p,
+body.light-mode header p {
+    color: #475569 !important;
+}
+
+body.light-mode input,
+body.light-mode textarea,
+body.light-mode select {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border-color: #cbd5e1 !important;
+}
+
+body.light-mode .answer,
+body.light-mode .your-answer,
+body.light-mode .reference {
+    background: #f8fafc !important;
+    color: #0f172a !important;
+}
+
+body.light-mode .tag {
+    background: #e2e8f0 !important;
+    color: #1e40af !important;
+}
+
+body.light-mode a {
+    color: #1d4ed8;
+}
+
+#theme-toggle {
+    padding: 10px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #0f172a;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+
+/* Shared theme colors for Nexora components */
+body.light-mode {
+    background: #f1f5f9 !important;
+    color: #0f172a !important;
+}
+
+body.dark-mode {
+    background: #0f172a !important;
+    color: #f8fafc !important;
+}
+
+/* Light mode cards */
+body.light-mode header,
+body.light-mode .card,
+body.light-mode .panel,
+body.light-mode .feature,
+body.light-mode .question-card,
+body.light-mode .question,
+body.light-mode .stat,
+body.light-mode .summary div,
+body.light-mode .result-header,
+body.light-mode .empty {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border-color: #cbd5e1 !important;
+}
+
+/* Dark mode cards */
+body.dark-mode header,
+body.dark-mode .card,
+body.dark-mode .panel,
+body.dark-mode .feature,
+body.dark-mode .question-card,
+body.dark-mode .question,
+body.dark-mode .stat,
+body.dark-mode .summary div,
+body.dark-mode .result-header,
+body.dark-mode .empty {
+    background: #1e293b !important;
+    color: #f8fafc !important;
+    border-color: #334155 !important;
+}
+
+/* Form controls in both themes */
+body.light-mode input,
+body.light-mode textarea,
+body.light-mode select {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border-color: #cbd5e1 !important;
+}
+
+body.dark-mode input,
+body.dark-mode textarea,
+body.dark-mode select {
+    background: #0f172a !important;
+    color: #f8fafc !important;
+    border-color: #475569 !important;
+}
+
+/* Theme button */
+#theme-toggle {
+    background: #ffffff;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
+}
+
+body.dark-mode #theme-toggle {
+    background: #1e293b;
+    color: #f8fafc;
+    border-color: #475569;
+}
+
+
+/* Nexora dashboard cards - Light Mode */
+body.light-mode .feature,
+body.light-mode .panel,
+body.light-mode .stat,
+body.light-mode .question-card,
+body.light-mode .question,
+body.light-mode .result-header,
+body.light-mode .summary div {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border-color: #cbd5e1 !important;
+}
+
+body.light-mode h1,
+body.light-mode h2,
+body.light-mode h3,
+body.light-mode .feature h3 {
+    color: #0f172a;
+}
+
+body.light-mode p,
+body.light-mode .feature p,
+body.light-mode .panel p {
+    color: #475569;
+}
+
+body.light-mode input,
+body.light-mode textarea,
+body.light-mode select {
+    background: #ffffff;
+    color: #0f172a;
+    border-color: #cbd5e1;
+}
+
+/* Theme button fixed at top-right */
+#theme-toggle {
+    position: fixed;
+    top: 20px;
+    right: 24px;
+    z-index: 9999;
+    width: auto;
+    padding: 10px 16px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+
+/* Apply saved theme colors to all Nexora pages */
+body.light-mode {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --border: #cbd5e1;
+    --text: #0f172a;
+    --muted: #475569;
+    --accent: #2563eb;
+    background: var(--bg) !important;
+    color: var(--text) !important;
+}
+
+body.dark-mode {
+    --bg: #0f172a;
+    --surface: #1e293b;
+    --border: #334155;
+    --text: #f8fafc;
+    --muted: #cbd5e1;
+    --accent: #60a5fa;
+    background: var(--bg) !important;
+    color: var(--text) !important;
+}
+
+/* Cards and main sections */
+body.light-mode header,
+body.light-mode .card,
+body.light-mode .panel,
+body.light-mode .feature,
+body.light-mode .question,
+body.light-mode .question-card,
+body.light-mode .stat,
+body.light-mode .result-header,
+body.light-mode .summary div,
+body.light-mode .empty {
+    background: var(--surface) !important;
+    color: var(--text) !important;
+    border-color: var(--border) !important;
+}
+
+/* Text inside cards */
+body.light-mode p,
+body.light-mode label,
+body.light-mode .muted {
+    color: var(--muted);
+}
+
+/* Form fields */
+body.light-mode input,
+body.light-mode textarea,
+body.light-mode select {
+    background: #ffffff;
+    color: #0f172a;
+    border-color: #cbd5e1;
+}
+
+/* Theme button */
+#theme-toggle {
+    position: fixed;
+    top: 20px;
+    right: 24px;
+    width: auto;
+    margin: 0;
+    z-index: 9999;
+}
+
+#theme-toggle {
+    position: fixed;
+    top: 20px;
+    right: 24px;
+    width: auto;
+    margin: 0;
+    padding: 10px 16px;
+    background: var(--surface, #ffffff);
+    color: var(--text, #0f172a);
+    border: 1px solid var(--border, #cbd5e1);
+    border-radius: 8px;
+    cursor: pointer;
+    z-index: 9999;
+}
+
+/* ===== NEXORA GLOBAL THEME FIX ===== */
+
+body {
+    background-color: var(--bg, #f1f5f9);
+    color: var(--text, #0f172a);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* Light mode: cards and components */
+body.light-mode {
+    --bg: #f1f5f9;
+    --surface: #ffffff;
+    --border: #cbd5e1;
+    --text: #0f172a;
+    --muted: #475569;
+    --accent: #2563eb;
+
+    background-color: var(--bg);
+    color: var(--text);
+}
+
+body.light-mode header,
+body.light-mode .panel,
+body.light-mode .feature,
+body.light-mode .question-card,
+body.light-mode .question,
+body.light-mode .stat,
+body.light-mode .summary div,
+body.light-mode .card,
+body.light-mode .empty {
+    background-color: var(--surface);
+    color: var(--text);
+    border-color: var(--border);
+}
+
+body.light-mode p,
+body.light-mode label,
+body.light-mode .intro p {
+    color: var(--muted);
+}
+
+body.light-mode input,
+body.light-mode select,
+body.light-mode textarea {
+    background-color: #ffffff;
+    color: #0f172a;
+    border-color: #cbd5e1;
+}
+
+/* Keep theme button fixed; don't move Logout */
+#theme-toggle {
+    position: fixed;
+    top: 20px;
+    right: 24px;
+    z-index: 9999;
+    width: auto;
+    margin: 0;
+    padding: 10px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+
+/* Shared Nexora theme styles */
+
+body,
+header,
+main,
+.card,
+.panel,
+.feature,
+.question-card,
+.question,
+.summary div,
+.result-header,
+.stat {
+    transition: background-color 0.25s ease,
+                color 0.25s ease,
+                border-color 0.25s ease;
+}
+
+body.light-mode {
+    background: #f1f5f9 !important;
+    color: #0f172a !important;
+}
+
+body.light-mode header,
+body.light-mode .card,
+body.light-mode .panel,
+body.light-mode .feature,
+body.light-mode .question-card,
+body.light-mode .question,
+body.light-mode .summary div,
+body.light-mode .result-header,
+body.light-mode .stat {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    border-color: #cbd5e1 !important;
+}
+
+body.light-mode p,
+body.light-mode label {
+    color: #475569;
+}
+
+body.light-mode input,
+body.light-mode select,
+body.light-mode textarea {
+    background: #ffffff;
+    color: #0f172a;
+    border-color: #cbd5e1;
+}
+
+body.light-mode #theme-toggle {
+    background: #ffffff;
+    color: #0f172a;
+    border: 1px solid #cbd5e1;
+}
+
+#theme-toggle {
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    box-shadow: 0 4px 14px #00000020;
+}
+
+#theme-toggle:hover {
+    transform: translateY(-2px);
+}

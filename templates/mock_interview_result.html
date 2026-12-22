@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interview Result | Nexora</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: #f8fafc;
+        }
+
+        header {
+            padding: 24px 7%;
+            background: #1e293b;
+            border-bottom: 1px solid #334155;
+        }
+
+        header h1 {
+            margin: 0;
+            color: #60a5fa;
+            font-size: 28px;
+        }
+
+        header p {
+            margin-bottom: 0;
+            color: #cbd5e1;
+        }
+
+        main {
+            max-width: 950px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        .result-header {
+            padding: 30px;
+            text-align: center;
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 16px;
+        }
+
+        .result-header h2 {
+            margin-top: 0;
+            font-size: 28px;
+        }
+
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+            margin: 22px 0 30px;
+        }
+
+        .stat {
+            padding: 22px;
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat strong {
+            display: block;
+            color: #60a5fa;
+            font-size: 30px;
+            margin-bottom: 8px;
+        }
+
+        .question-card {
+            margin-bottom: 18px;
+            padding: 22px;
+            background: #1e293b;
+            border: 1px solid #334155;
+            border-radius: 12px;
+        }
+
+        .question-card h3 {
+            font-size: 17px;
+            line-height: 1.6;
+        }
+
+        .answer {
+            padding: 14px;
+            margin-top: 12px;
+            border-radius: 8px;
+            line-height: 1.6;
+            overflow-wrap: anywhere;
+            white-space: pre-wrap;
+        }
+
+        .your-answer {
+            background: #0f172a;
+            border-left: 3px solid #60a5fa;
+        }
+
+        .reference {
+            background: #0f172a;
+            border-left: 3px solid #22c55e;
+        }
+
+        .muted {
+            color: #94a3b8;
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+            margin: 30px 0;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 13px 22px;
+            border-radius: 9px;
+            text-decoration: none;
+            font-weight: 700;
+            transition: 0.2s;
+        }
+
+        .primary {
+            color: white;
+            background: linear-gradient(135deg, #2563eb, #4f46e5);
+        }
+
+        .secondary {
+            color: #e2e8f0;
+            background: #334155;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 550px) {
+            .stats {
+                grid-template-columns: 1fr;
+            }
+
+            .result-header {
+                padding: 22px 14px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>NEXORA</h1>
+        <p>Your interview preparation journey</p>
+    </header>
+
+    <main>
+        <section class="result-header">
+            <h2>Interview Submitted!</h2>
+            <p>Your answers have been saved successfully.</p>
+            <p>Review your responses and compare them with the reference answers below.</p>
+        </section>
+
+        <section class="stats">
+            <div class="stat">
+                <strong>{{ interview.total_questions }}</strong>
+                Total Questions
+            </div>
+
+            <div class="stat">
+                <strong>{{ answered_count }}</strong>
+                Answers Submitted
+            </div>
+        </section>
+
+        <h2>Your Interview Review</h2>
+
+        <section class="result-header">
+            <h2>Self-Evaluation</h2>
+            <p>Compare your answer with the reference answer, then rate your response honestly.</p>
+            <p><strong>Scoring:</strong> Excellent = 4, Good = 3, Needs Improvement = 2, Poor = 1.</p>
+        </section>
+
+        {% for item in answers %}
+            <article class="question-card">
+                <p class="muted">{{ item.topic or 'Interview Question' }}</p>
+
+                <h3>{{ loop.index }}. {{ item.question_text }}</h3>
+
+                <div class="answer your-answer">
+                    <div class="muted">Your Answer</div>
+                    {{ item.user_answer or 'Not answered' }}
+                </div>
+
+                <div class="answer reference">
+                    <div class="muted">Reference Answer</div>
+                    {{ item.reference_answer or 'No reference answer available.' }}
+                </div>
+            </article>
+        {% else %}
+            <p>No saved answers were found for this interview.</p>
+        {% endfor %}
+
+        <div class="actions">
+            <a class="btn primary"
+               href="{{ url_for('mock_interview') }}">
+                Try Again →
+            </a>
+
+            <a class="btn secondary"
+               href="{{ url_for('dashboard') }}">
+                Back to Dashboard
+            </a>
+        </div>
+    </main>
+</body>
+</html>

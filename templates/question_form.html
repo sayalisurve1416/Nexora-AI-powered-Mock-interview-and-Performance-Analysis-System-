@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ 'Edit' if question else 'Add' }} Question | Nexora</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 20px;
+           background: var(--bg, #f1f5f9);
+            color: var(--text, #0f172a);
+            font-family: Arial, sans-serif;
+        }
+        .card {
+            max-width: 700px;
+            margin: 25px auto;
+            background: var(--surface, #ffffff);
+            color: var(--text, #0f172a);
+            padding: 28px;
+            border-radius: 14px;
+        }
+        h1 { color: #60a5fa; }
+        label { display: block; margin: 16px 0 7px; }
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #475569;
+            border-radius: 7px;
+            background: #0f172a;
+            color: white;
+            font: inherit;
+        }
+        textarea { min-height: 90px; }
+        button, .back {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 12px 18px;
+            border: 0;
+            border-radius: 7px;
+            background: #2563eb;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .back { background: #475569; }
+    </style>
+</head>
+<body>
+<main class="card">
+    <h1>{{ 'Edit Question' if question else 'Add Question' }}</h1>
+
+    {% for category, message in get_flashed_messages(with_categories=true) %}
+        <p>{{ message }}</p>
+    {% endfor %}
+
+<form method="POST" action="{{ url_for('edit_question', question_id=question.id) if question else url_for('add_question') }}">
+
+       <label for="question_text">Question *</label>
+        <textarea id="question_text" name="question_text" required>{{ question.question_text if question else '' }}</textarea>
+
+        <label for="topic">Topic *</label>
+        <input id="topic" name="topic" required maxlength="80"
+               value="{{ question.topic if question else '' }}"
+               placeholder="Python, DBMS, HR...">
+
+        <label for="company">Company</label>
+        <input id="company" name="company" maxlength="100"
+               value="{{ question.company if question else 'General' }}">
+
+        <label for="difficulty">Difficulty *</label>
+        <select id="difficulty" name="difficulty" required>
+            {% for d in ['Easy', 'Medium', 'Hard'] %}
+            <option value="{{ d }}"
+                {% if question and question.difficulty == d %}selected{% elif not question and d == 'Easy' %}selected{% endif %}>
+                {{ d }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <label for="question_type">Question Type *</label>
+        <select id="question_type" name="question_type" required>
+            {% for t in ['Technical', 'HR', 'Aptitude'] %}
+            <option value="{{ t }}"
+                {% if question and question.question_type == t %}selected{% elif not question and t == 'Technical' %}selected{% endif %}>
+                {{ t }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <label for="answer">Answer *</label>
+        <textarea id="answer" name="answer" required>{{ question.answer if question else '' }}</textarea>
+
+        <label for="explanation">Explanation</label>
+        <textarea id="explanation" name="explanation">{{ question.explanation if question and question.explanation else '' }}</textarea>
+
+        <button type="submit">Save Question</button>
+        <a class="back" href="{{ url_for('admin_questions') }}">Cancel</a>
+    </form>
+</main>
+<script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>

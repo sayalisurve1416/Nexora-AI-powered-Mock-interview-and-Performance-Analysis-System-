@@ -1,0 +1,153 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aptitude Results | Nexora</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 30px 16px;
+            font-family: Arial, sans-serif;
+            background: #101827;
+            color: #f8fafc;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .container { max-width: 650px; margin: 55px auto; }
+
+        .result-card {
+            text-align: center;
+            padding: 35px 24px;
+            border-radius: 18px;
+            background: #1e293b;
+            border: 1px solid #334155;
+        }
+
+        h1 { color: #7dd3fc; }
+
+        .score {
+            font-size: 52px;
+            font-weight: bold;
+            margin: 25px 0 8px;
+            color: #38bdf8;
+        }
+
+        .message { color: #cbd5e1; line-height: 1.6; }
+
+        .actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-top: 28px;
+        }
+
+        .actions a {
+            flex: 1;
+            min-width: 180px;
+            padding: 13px;
+            border-radius: 9px;
+            background: #0284c7;
+            color: white;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .theme-toggle {
+            position: fixed;
+            top: 18px;
+            right: 20px;
+            z-index: 1000;
+            padding: 10px 14px;
+            border-radius: 25px;
+            border: 1px solid #475569;
+            background: #1e293b;
+            color: #f8fafc;
+            cursor: pointer;
+        }
+
+        body.light-mode {
+            background: #f1f5f9;
+            color: #0f172a;
+        }
+
+        body.light-mode .result-card {
+            background: white;
+            border-color: #cbd5e1;
+        }
+
+        body.light-mode .message { color: #475569; }
+
+        body.light-mode .theme-toggle {
+            background: white;
+            color: #0f172a;
+        }
+
+        @media (max-width: 480px) {
+            .theme-toggle { top: 10px; right: 10px; }
+            .container { margin-top: 65px; }
+            .score { font-size: 42px; }
+        }
+    </style>
+</head>
+
+<body>
+    <button class="theme-toggle" id="themeToggle" type="button">
+        <span id="themeLabel">Dark Mode</span> ◐
+    </button>
+
+    <main class="container">
+        <section class="result-card">
+            <h1>Practice Completed!</h1>
+            <p class="message">Here's how you performed in your aptitude practice.</p>
+
+            <div class="score">{{ score }} / {{ total }}</div>
+
+            <h2>
+                {% if total > 0 %}
+                    {{ (score * 100 / total)|round|int }}% Score
+                {% else %}
+                    No questions attempted
+                {% endif %}
+            </h2>
+
+            <p class="message">
+                {% if total > 0 and score == total %}
+                    Excellent work! You answered every question correctly.
+                {% elif total > 0 and score * 2 >= total %}
+                    Good effort! Keep practising to improve your score.
+                {% else %}
+                    Keep learning and try again. Practice makes progress!
+                {% endif %}
+            </p>
+
+            <div class="actions">
+                <a href="{{ url_for('aptitude_practice') }}">Practice Again</a>
+                <a href="{{ url_for('dashboard') }}">Back to Dashboard</a>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        const themeToggle = document.getElementById("themeToggle");
+        const themeLabel = document.getElementById("themeLabel");
+
+        function applyTheme(isLight) {
+            document.body.classList.toggle("light-mode", isLight);
+            themeLabel.textContent = isLight ? "Light Mode" : "Dark Mode";
+        }
+
+        applyTheme(localStorage.getItem("nexora-theme") === "light");
+
+        themeToggle.addEventListener("click", function () {
+            const isLight = !document.body.classList.contains("light-mode");
+            localStorage.setItem("nexora-theme", isLight ? "light" : "dark");
+            applyTheme(isLight);
+        });
+    </script>
+</body>
+</html>

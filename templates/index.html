@@ -1,0 +1,86 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexora | Interview Preparation</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0; min-height: 100vh; display: grid;
+            place-items: center; background: #0f172a;
+            color: white; font-family: Arial, sans-serif;
+            text-align: center; padding: 24px;
+        }
+        .hero { max-width: 650px; }
+        h1 { color: #60a5fa; font-size: clamp(42px, 8vw, 68px); margin-bottom: 10px; }
+        p { color: #cbd5e1; line-height: 1.8; }
+        a {
+            display: inline-block; margin: 10px 5px; padding: 13px 24px;
+            border-radius: 8px; background: #2563eb; color: white;
+            text-decoration: none;
+        }
+        a.secondary { background: #1e293b; border: 1px solid #475569; }
+        
+        a, button {
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        a:hover, button:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 25px #2563eb55;
+        }
+
+        .hero {
+            animation: appear 0.8s ease both;
+        }
+
+        @keyframes appear {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        body.light-mode {
+            background: #f1f5f9;
+            color: #0f172a;
+        }
+
+        body.light-mode p {
+            color: #475569;
+        }
+
+        body.light-mode a.secondary,
+        body.light-mode #theme-toggle {
+            background: white;
+            color: #0f172a;
+            border-color: #cbd5e1;
+        }
+
+        #theme-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 10px 15px;
+            background: #1e293b;
+            color: white;
+            border: 1px solid #475569;
+            border-radius: 8px;
+        }
+
+    </style>
+</head>
+<body>
+    <button id="theme-toggle" type="button">☀️ Light Mode</button>
+    <main class="hero">
+        <h1>NEXORA</h1>
+        <h2>Prepare Smarter. Interview Better.</h2>
+        <p>Practice HR, aptitude and technical interviews with your personal preparation platform.</p>
+        <a href="{{ url_for('register') }}">Get Started</a>
+        <a class="secondary" href="{{ url_for('login') }}">Log In</a>
+    </main>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
